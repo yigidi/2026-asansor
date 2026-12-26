@@ -6,9 +6,9 @@ package frc.robot.subsystems.elevator;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class NoElevatorSubsystem implements ElevatorSubsystemIO {
-  /** Creates a new NoElevatorSubsystem. */
-  public NoElevatorSubsystem() {}
+public class Elevator extends SubsystemBase {
+  /** Creates a new Elevator. */
+  public Elevator() {}
 
   @Override
   public void periodic() {
