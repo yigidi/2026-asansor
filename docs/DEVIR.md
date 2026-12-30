@@ -6,7 +6,8 @@ Bu dosya bulut oturumundan yerel oturuma geçiş içindir. İş bitince silinebi
 - Dal: `claude/cool-gates-n0xsc9`.
 - Adım 0 yerelde derlendi, hata çıkmadı.
 - **Karar: REPLAY modu yok.** Koddan ve plandan çıkarıldı. Adım 1'in tek gerekçesi replay olduğu için Adım 1 de gereksiz kaldı.
-- Sıradaki: Adım 2.
+- Adım 2 (`RealElevator`) yazıldı, derlendi ve sanal motorlarla denendi. Gerçek robotta denenmedi.
+- Sıradaki: Adım 3.
 - Aşağıdaki plan kullanıcı tarafından onaylandı. Her adım sonunda derle, ne yapıldığını Türkçe anlat, onay bekle.
 - Plandaki `/home/user/2026-baller` bulut yoluydu. Kaynak depo: `kaiser6989/2026-BALLER` (özel). Yerelde yoksa kullanıcıya yerini sor. BALLER'a yazma, yalnızca oku.
 - Plandaki ağ izni maddesi yalnızca bulut içindi, yerelde gerekmez.
