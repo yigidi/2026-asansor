@@ -4,16 +4,30 @@
 
 package frc.robot;
 
-/**
- * The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean
- * constants. This class should not be used for any other purpose. All constants should be declared
- * globally (i.e. public static). Do not put anything functional in this class.
- *
- * <p>It is advised to statically import this class (or one of its inner classes) wherever the
- * constants are needed, to reduce verbosity.
- */
+import edu.wpi.first.wpilibj.RobotBase;
+
+/** Robot genelinde kullanılan sabitler. Alt sistem sabitleri kendi klasörlerinde durur. */
 public final class Constants {
-  public static class OperatorConstants {
-    public static final int kDriverControllerPort = 0;
+  private Constants() {}
+
+  /** Bilgisayarda çalışırken kullanılacak mod. Log tekrar oynatmak için REPLAY yap. */
+  public static final Mode SIM_MODE = Mode.SIM;
+
+  /** Kodun şu anki çalışma modu. roboRIO üzerinde her zaman REAL olur. */
+  public static final Mode CURRENT_MODE = RobotBase.isReal() ? Mode.REAL : SIM_MODE;
+
+  public enum Mode {
+    /** Gerçek robot. */
+    REAL,
+    /** Fizik simülasyonu. */
+    SIM,
+    /** Kaydedilmiş bir log dosyasını tekrar oynatma. */
+    REPLAY
+  }
+
+  public static final class OperatorConstants {
+    private OperatorConstants() {}
+
+    public static final int DRIVER_CONTROLLER_PORT = 0;
   }
 }
