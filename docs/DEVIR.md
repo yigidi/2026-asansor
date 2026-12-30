@@ -7,7 +7,8 @@ Bu dosya bulut oturumundan yerel oturuma geçiş içindir. İş bitince silinebi
 - Adım 0 yerelde derlendi, hata çıkmadı.
 - **Karar: REPLAY modu yok.** Koddan ve plandan çıkarıldı. Adım 1'in tek gerekçesi replay olduğu için Adım 1 de gereksiz kaldı.
 - Adım 2 (`RealElevator`) yazıldı, derlendi ve sanal motorlarla denendi. Gerçek robotta denenmedi.
-- Sıradaki: Adım 3.
+- Adım 3 (`ElevatorSim`) yazıldı, `ElevatorSimTest` geçiyor.
+- Sıradaki: Adım 4.
 - Aşağıdaki plan kullanıcı tarafından onaylandı. Her adım sonunda derle, ne yapıldığını Türkçe anlat, onay bekle.
 - Plandaki `/home/user/2026-baller` bulut yoluydu. Kaynak depo: `kaiser6989/2026-BALLER` (özel). Yerelde yoksa kullanıcıya yerini sor. BALLER'a yazma, yalnızca oku.
 - Plandaki ağ izni maddesi yalnızca bulut içindi, yerelde gerekmez.
@@ -37,7 +38,7 @@ Bugünkü durum: `ElevatorConstants` ve `ElevatorIO` yazılmış, `Elevator` bo�
 |---|---|
 | `ElevatorIO` | Donanım arayüzü + `@AutoLog` girdiler (var, aynen kalır) |
 | `RealElevator implements ElevatorIO` | Gerçek robot: 2 TalonFX, leader + follower |
-| `ElevatorSim implements ElevatorIO` | Fizik simülasyonu |
+| `ElevatorSim extends RealElevator` | Aynı motor kodu + fizik simülasyonu |
 | `Elevator` | Subsystem: komutlar, loglama, alarmlar. Donanımı bilmez |
 
 `ElevatorConstants` bunların yanında sabit dosyası olarak kalır.

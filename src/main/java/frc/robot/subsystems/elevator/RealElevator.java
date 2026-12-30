@@ -28,8 +28,9 @@ public class RealElevator implements ElevatorIO {
   private static final double SLOW_SIGNAL_HZ = 50.0;
   private static final double TEMP_SIGNAL_HZ = 4.0;
 
-  private final TalonFX leader = new TalonFX(ElevatorConstants.LEADER_ID);
-  private final TalonFX follower = new TalonFX(ElevatorConstants.FOLLOWER_ID);
+  // protected: ElevatorSim aynı motorların sanal halini kullanır
+  protected final TalonFX leader = new TalonFX(ElevatorConstants.LEADER_ID);
+  protected final TalonFX follower = new TalonFX(ElevatorConstants.FOLLOWER_ID);
 
   // Kontrol istekleri bir kez oluşturulur, her çağrıda yalnızca değeri değişir
   private final MotionMagicVoltage positionRequest = new MotionMagicVoltage(0.0);
