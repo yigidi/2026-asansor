@@ -4,8 +4,9 @@ Bu dosya bulut oturumundan yerel oturuma geçiş içindir. İş bitince silinebi
 
 **Durum**
 - Dal: `claude/cool-gates-n0xsc9`.
-- Adım 0 yazıldı ama **hiç derlenmedi** (bulut ortamı FRC Maven sunucularına erişemiyordu). İlk iş: `./gradlew build`, hata varsa düzelt.
-- Sıradaki: Adım 1.
+- Adım 0 yerelde derlendi, hata çıkmadı.
+- **Karar: REPLAY modu yok.** Koddan ve plandan çıkarıldı. Adım 1'in tek gerekçesi replay olduğu için Adım 1 de gereksiz kaldı.
+- Sıradaki: Adım 2.
 - Aşağıdaki plan kullanıcı tarafından onaylandı. Her adım sonunda derle, ne yapıldığını Türkçe anlat, onay bekle.
 - Plandaki `/home/user/2026-baller` bulut yoluydu. Kaynak depo: `kaiser6989/2026-BALLER` (özel). Yerelde yoksa kullanıcıya yerini sor. BALLER'a yazma, yalnızca oku.
 - Plandaki ağ izni maddesi yalnızca bulut içindi, yerelde gerekmez.
@@ -27,13 +28,13 @@ Bugünkü durum: `ElevatorConstants` ve `ElevatorIO` yazılmış, `Elevator` bo�
 - Vision, hizalama ve asansör yüksekliğine göre hız sınırı şimdilik yok.
 - Adım adım: ben yazarım ve anlatırım, sen onaylayınca sonraki adıma geçeriz.
 
-**Bilinmesi gereken sınır:** CTRE swerve donanımı kendi içinde yönetir. Asansörde tam log replay olur, swerve'de yalnızca çıktılar loglanır (BALLER'daki gibi).
+**Bilinmesi gereken sınır:** CTRE swerve donanımı kendi içinde yönetir. Asansörde girdiler ve çıktılar loglanır, swerve'de yalnızca çıktılar (BALLER'daki gibi).
 
 ## Asansörün 4 dosyası (`subsystems/elevator/`)
 
 | Dosya | Görevi |
 |---|---|
-| `ElevatorIO` | Donanım arayüzü + `@AutoLog` girdiler (var, düzeltilecek) |
+| `ElevatorIO` | Donanım arayüzü + `@AutoLog` girdiler (var, aynen kalır) |
 | `RealElevator implements ElevatorIO` | Gerçek robot: 2 TalonFX, leader + follower |
 | `ElevatorSim implements ElevatorIO` | Fizik simülasyonu |
 | `Elevator` | Subsystem: komutlar, loglama, alarmlar. Donanımı bilmez |
@@ -46,14 +47,13 @@ Bugünkü durum: `ElevatorConstants` ve `ElevatorIO` yazılmış, `Elevator` bo�
 
 ### Adım 0: Zemin
 - `vendordeps/`: YAGSL ile yalnızca onun istediği ReduxLib, ThriftyLib ve REVLib kaldırılır (kodda kullanan yok).
-- `Constants.java`: AdvantageKit şablonundaki `Mode { REAL, SIM, REPLAY }` + `currentMode`.
-- `Robot.java`: `currentMode`'a göre logger kurulumu. REPLAY dalı eklenir (`setUseTiming(false)`, `WPILOGReader`, `WPILOGWriter`).
+- `Constants.java`: AdvantageKit şablonundaki `Mode { REAL, SIM }` + `currentMode`.
+- `Robot.java`: `currentMode`'a göre logger kurulumu.
 - Example* sınıfları ve `Autos` silinir, `RobotContainer` sadeleşir.
 - Bu ortamda derlemek için ağ izni: `frcmaven.wpi.edu`, `maven.ctr-electronics.com`, `shenzhen-robotics-alliance.github.io`. Onay kartı çıkarırım.
 
-### Adım 1: `ElevatorIO`
-- `setPosition`, `setSysIdVoltage`, `neutralMotors` metotlarına `default {}` gövdesi. Yoksa replay için gereken `new ElevatorIO() {}` derlenmez.
-- Girdiler aynen kalır.
+### Adım 1: `ElevatorIO` (iptal)
+- REPLAY olmadığı için `default {}` gövdelerine gerek yok, `ElevatorIO` aynen kalır.
 
 ### Adım 2: `RealElevator`
 - Leader `leaderConfig()`, follower `motorConfig()` alır. Follower: `new Follower(LEADER_ID, FOLLOWER_ALIGNMENT)`.
@@ -73,7 +73,7 @@ Bugünkü durum: `ElevatorConstants` ve `ElevatorIO` yazılmış, `Elevator` bo�
 - Alarmlar: motor bağlantısı koptu, sıcaklık > `OVERHEAT_CELSIUS`. AdvantageScope için `LoggedMechanism2d`.
 
 ### Adım 5: `RobotContainer` bağlantısı
-- Moda göre IO seçimi: REAL `RealElevator`, SIM `ElevatorSim`, REPLAY `new ElevatorIO() {}`.
+- Moda göre IO seçimi: REAL `RealElevator`, SIM `ElevatorSim`.
 - Tuşlar (kol 0): A = en alt (0 m), X = `LOW_HEIGHT`, Y = `HIGH_HEIGHT`. SysId yalnızca test modunda, d-pad'de.
 
 ### Adım 6: Swerve'i taşıma (kaynak: `/home/user/2026-baller`)

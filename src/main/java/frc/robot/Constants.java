@@ -10,19 +10,14 @@ import edu.wpi.first.wpilibj.RobotBase;
 public final class Constants {
   private Constants() {}
 
-  /** Bilgisayarda çalışırken kullanılacak mod. Log tekrar oynatmak için REPLAY yap. */
-  public static final Mode SIM_MODE = Mode.SIM;
-
-  /** Kodun şu anki çalışma modu. roboRIO üzerinde her zaman REAL olur. */
-  public static final Mode CURRENT_MODE = RobotBase.isReal() ? Mode.REAL : SIM_MODE;
+  /** Kodun şu anki çalışma modu: roboRIO üzerinde REAL, bilgisayarda SIM. */
+  public static final Mode CURRENT_MODE = RobotBase.isReal() ? Mode.REAL : Mode.SIM;
 
   public enum Mode {
     /** Gerçek robot. */
     REAL,
     /** Fizik simülasyonu. */
-    SIM,
-    /** Kaydedilmiş bir log dosyasını tekrar oynatma. */
-    REPLAY
+    SIM
   }
 
   public static final class OperatorConstants {
