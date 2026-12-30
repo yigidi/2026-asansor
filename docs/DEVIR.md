@@ -8,7 +8,8 @@ Bu dosya bulut oturumundan yerel oturuma geçiş içindir. İş bitince silinebi
 - **Karar: REPLAY modu yok.** Koddan ve plandan çıkarıldı. Adım 1'in tek gerekçesi replay olduğu için Adım 1 de gereksiz kaldı.
 - Adım 2 (`RealElevator`) yazıldı, derlendi ve sanal motorlarla denendi. Gerçek robotta denenmedi.
 - Adım 3 (`ElevatorSim`) yazıldı, `ElevatorSimTest` geçiyor.
-- Sıradaki: Adım 4.
+- Adım 4 (`Elevator`) yazıldı, `ElevatorTest` geçiyor.
+- Sıradaki: Adım 5.
 - Aşağıdaki plan kullanıcı tarafından onaylandı. Her adım sonunda derle, ne yapıldığını Türkçe anlat, onay bekle.
 - Plandaki `/home/user/2026-baller` bulut yoluydu. Kaynak depo: `kaiser6989/2026-BALLER` (özel). Yerelde yoksa kullanıcıya yerini sor. BALLER'a yazma, yalnızca oku.
 - Plandaki ağ izni maddesi yalnızca bulut içindi, yerelde gerekmez.
